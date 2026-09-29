@@ -1,9 +1,23 @@
 #!/usr/bin/env python
 from misc.utility.scons_hints import *
+import glob
+import os
 
 Import("env")
 
-env.add_source_files(env.editor_sources, "*.cpp")
+dir_path = Dir(".").abspath
+all_sources = sorted(glob.glob(dir_path + "/*.cpp"))
+
+special_name = "node_3d_editor_plugin.cpp"
+normal_sources = [f for f in all_sources if os.path.basename(f) != special_name]
+special_sources = [f for f in all_sources if os.path.basename(f) == special_name]
+
+env.add_source_files(env.editor_sources, normal_sources)
+
+env_node3d = env.Clone()
+if env["platform"] == "windows" and env.get("use_mingw", False) and env.get("use_llvm", False):
+    env_node3d.Append(CCFLAGS=['-O1'])
+env_node3d.add_source_files(env.editor_sources, special_sources)
 
 SConscript("gizmos/SCsub")
 SConscript("physics/SCsub")
