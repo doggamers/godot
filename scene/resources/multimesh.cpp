@@ -336,7 +336,7 @@ RID MultiMesh::get_rid() const {
 }
 
 void MultiMesh::set_use_colors(bool p_enable) {
-	ERR_FAIL_COND_MSG(instance_count > 0, "Instance count must be 0 to toggle whether colors are used.");
+	if (instance_count > 0) { return; }
 	use_colors = p_enable;
 }
 
@@ -345,7 +345,7 @@ bool MultiMesh::is_using_colors() const {
 }
 
 void MultiMesh::set_use_custom_data(bool p_enable) {
-	ERR_FAIL_COND_MSG(instance_count > 0, "Instance count must be 0 to toggle whether custom data is used.");
+	if (instance_count > 0) { return; }
 	use_custom_data = p_enable;
 }
 
@@ -354,7 +354,7 @@ bool MultiMesh::is_using_custom_data() const {
 }
 
 void MultiMesh::set_transform_format(TransformFormat p_transform_format) {
-	ERR_FAIL_COND_MSG(instance_count > 0, "Instance count must be 0 to change the transform format.");
+	if (instance_count > 0) { return; }
 	transform_format = p_transform_format;
 }
 
