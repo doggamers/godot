@@ -174,6 +174,8 @@ public:
 
 	Vector<Vector3> get_near_plane_points() const;
 
+	bool safe_unproject_position(const Vector3 &p_pos, Point2 &r_result) const;
+
 	void set_cull_mask(uint32_t p_layers);
 	uint32_t get_cull_mask() const;
 

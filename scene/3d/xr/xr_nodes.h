@@ -49,7 +49,7 @@ protected:
 	void _validate_property(PropertyInfo &p_property) const;
 	void _notification(int p_what);
 
-	virtual void _update_camera_mode() override;
+	virtual void _update_camera_mode();
 	virtual void fti_update_servers_property() override;
 	void _update_projections();
 
